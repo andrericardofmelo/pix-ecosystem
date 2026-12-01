@@ -1,0 +1,29 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: pix-dict-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/pix_dict}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+pix:
+  bacen:
+    dict:
+      base-url: ${DICT_BASE_URL:http://localhost:8443}
+      mode: http
+  tls:
+    enabled: false
+    dns-ttl-seconds: 60
+  dict:
+    cache:
+      ttl-seconds: 300
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  tracing:
+    sampling:
+      probability: 1.0

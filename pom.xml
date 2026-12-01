@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>br.com.pix</groupId>
+    <artifactId>pix-ecosystem</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>pix-ecosystem</name>
+    <description>Ecossistema PIX - simulador e arquitetura de producao</description>
+
+    <modules>
+        <module>pix-common</module>
+        <module>pix-security</module>
+        <module>pix-observability</module>
+        <module>pix-ledger-mock</module>
+        <module>pix-mock-bacen</module>
+        <module>pix-dict-service</module>
+        <module>pix-spi-service</module>
+        <module>pix-orchestrator</module>
+        <module>pix-qrcode-service</module>
+        <module>pix-med-service</module>
+        <module>pix-workers</module>
+        <module>pix-gateway</module>
+        <module>pix-openfinance-adapter</module>
+    </modules>
+
+    <properties>
+        <java.version>21</java.version>
+        <pix.version>0.1.0-SNAPSHOT</pix.version>
+        <guava.version>33.4.0-jre</guava.version>
+        <opentelemetry.version>1.44.1</opentelemetry.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>br.com.pix</groupId>
+                <artifactId>pix-common</artifactId>
+                <version>${pix.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>br.com.pix</groupId>
+                <artifactId>pix-security</artifactId>
+                <version>${pix.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>br.com.pix</groupId>
+                <artifactId>pix-observability</artifactId>
+                <version>${pix.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

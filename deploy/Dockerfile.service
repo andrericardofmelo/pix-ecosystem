@@ -1,0 +1,7 @@
+# Build multi-stage (requer maven no host ou CI). Para dev local, rode servicos via JVM.
+FROM eclipse-temurin:21-jre-alpine
+ARG MODULE
+ARG JAR_FILE=target/*.jar
+WORKDIR /app
+COPY ${MODULE}/${JAR_FILE} app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]

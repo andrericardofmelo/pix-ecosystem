@@ -1,0 +1,14 @@
+server:
+  port: 8088
+spring:
+  application:
+    name: pix-workers
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    listener:
+      ack-mode: record
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

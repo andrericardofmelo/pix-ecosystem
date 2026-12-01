@@ -1,0 +1,22 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: pix-orchestrator
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/pix_orchestrator}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+pix:
+  clients:
+    dict-url: ${DICT_SERVICE_URL:http://localhost:8082}
+    spi-url: ${SPI_SERVICE_URL:http://localhost:8083}
+    ledger-url: ${LEDGER_SERVICE_URL:http://localhost:8086}
+  outbox:
+    poll-ms: 1000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

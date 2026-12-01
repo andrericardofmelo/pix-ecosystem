@@ -1,0 +1,24 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: pix-spi-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/pix_spi}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+pix:
+  bacen:
+    icom:
+      cpm-url: ${ICOM_CPM_URL:http://localhost:16422}
+      csm-url: ${ICOM_CSM_URL:http://localhost:16422}
+  spi:
+    poll-interval-ms: 2000
+  tls:
+    enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

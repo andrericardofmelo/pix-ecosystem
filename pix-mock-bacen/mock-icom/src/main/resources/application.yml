@@ -1,0 +1,10 @@
+server:
+  port: ${SERVER_PORT:16422}
+spring:
+  application:
+    name: mock-icom
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

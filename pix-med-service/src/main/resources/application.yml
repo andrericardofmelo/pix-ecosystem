@@ -1,0 +1,19 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: pix-med-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/pix_med}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+pix:
+  clients:
+    ledger-url: ${LEDGER_SERVICE_URL:http://localhost:8086}
+    spi-url: ${SPI_SERVICE_URL:http://localhost:8083}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

@@ -1,0 +1,16 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: pix-gateway
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/pix_gateway}
+pix:
+  clients:
+    orchestrator-url: ${ORCHESTRATOR_URL:http://localhost:8081}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

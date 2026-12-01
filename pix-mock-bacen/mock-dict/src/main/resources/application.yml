@@ -1,0 +1,10 @@
+server:
+  port: ${SERVER_PORT:8443}
+spring:
+  application:
+    name: mock-dict
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
