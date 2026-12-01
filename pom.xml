@@ -40,8 +40,6 @@
         <guava.version>33.5.0-jre</guava.version>
         <jacoco.version>0.8.13</jacoco.version>
         <sonar.maven.plugin.version>5.0.0.4389</sonar.maven.plugin.version>
-        <sonar.projectKey>andrericardofmelo_pix-ecosystem</sonar.projectKey>
-        <sonar.organization>andrericardofmelo</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.coverage.jacoco.xmlReportPaths>
             ${project.basedir}/target/site/jacoco-aggregate/jacoco.xml

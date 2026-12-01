@@ -1,34 +1,62 @@
 # SonarCloud / SonarQube
 
-## CI (GitHub Actions)
+## Erro comum: `Not authorized or organization not found`
 
-O workflow [`.github/workflows/sonar.yml`](../.github/workflows/sonar.yml) roda em cada push/PR na `main`:
+No log da GitHub Actions isso significa quase sempre:
 
-1. `mvn verify` com JaCoCo agregado no parent POM
-2. `sonar:sonar` no SonarCloud
+1. **Organization Key errada** no repositório (nao e o nome de exibicao; e a chave na URL do SonarCloud).
+2. **`SONAR_TOKEN` ausente, expirado ou sem permissao** na organizacao.
+3. **Projeto ainda nao criado** no SonarCloud para esse repositorio.
 
-### Configuracao no GitHub
+O build Maven (`verify`) costuma passar; apenas a etapa `sonar:sonar` falha.
 
-1. Crie o projeto em [SonarCloud](https://sonarcloud.io) com organization `andrericardofmelo` e key `andrericardofmelo_pix-ecosystem` (ou ajuste `pom.xml` / `sonar-project.properties`).
-2. Gere um token em **My Account > Security**.
-3. No repositorio GitHub: **Settings > Secrets and variables > Actions** → secret `SONAR_TOKEN`.
+## Configuracao (GitHub Actions)
+
+### 1. SonarCloud
+
+1. Acesse [https://sonarcloud.io](https://sonarcloud.io) e entre com **GitHub** (mesma conta `andrericardofmelo`).
+2. **Create organization** (se ainda nao existir) ou abra a existente.
+3. Em **Organization > Administration**, copie a **Organization Key** (ex.: pode ser `andrericardofmelo` ou outra chave).
+4. **+** > **Analyze new project** > importe `andrericardofmelo/pix-ecosystem`.
+5. Escolha **With GitHub Actions** e copie o **Project Key** gerado (ex.: `andrericardofmelo_pix-ecosystem`).
+6. **My Account > Security** > **Generate Tokens** > tipo **Analyze** > copie o token (uma vez).
+
+### 2. GitHub (repositorio `pix-ecosystem`)
+
+**Secrets** (`Settings > Secrets and variables > Actions > Secrets`):
+
+| Nome | Valor |
+|------|--------|
+| `SONAR_TOKEN` | Token do passo 1.6 |
+
+**Variables** (aba **Variables**):
+
+| Nome | Valor |
+|------|--------|
+| `SONAR_ORGANIZATION` | Organization Key exata do SonarCloud |
+| `SONAR_PROJECT_KEY` | Project Key exata do SonarCloud |
+
+O workflow [`.github/workflows/sonar.yml`](../.github/workflows/sonar.yml) valida esses tres valores antes de analisar.
+
+### 3. Reexecutar
+
+GitHub > **Actions** > workflow **SonarCloud** > **Re-run all jobs** (apos salvar secret e variables).
 
 ## Analise local
 
 ```bash
 mvn clean verify
-mvn sonar:sonar -Dsonar.token=SEU_TOKEN
-```
-
-Para SonarQube Server interno, sobrescreva:
-
-```bash
 mvn sonar:sonar \
-  -Dsonar.host.url=https://sonar.suaempresa.com \
-  -Dsonar.token=SEU_TOKEN \
-  -Dsonar.projectKey=pix-ecosystem
+  -Dsonar.host.url=https://sonarcloud.io \
+  -Dsonar.organization=SUA_ORG_KEY \
+  -Dsonar.projectKey=SEU_PROJECT_KEY \
+  -Dsonar.token=SEU_TOKEN
 ```
 
 ## Cobertura
 
-O plugin JaCoCo no parent gera relatorio agregado em `target/site/jacoco-aggregate/jacoco.xml`, referenciado por `sonar.coverage.jacoco.xmlReportPaths`.
+JaCoCo agregado no parent gera `target/site/jacoco-aggregate/jacoco.xml` (`sonar.coverage.jacoco.xmlReportPaths` no `pom.xml`).
+
+## SonarQube Server interno
+
+Ajuste `-Dsonar.host.url` e use o mesmo token/usuario do servidor.
