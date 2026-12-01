@@ -23,7 +23,7 @@ public class BrCodeService {
         String merchantAccount = tlv("26", formatLen(gui + pixKey), gui + pixKey);
         String amt = amount == null ? "" : tlv("54", formatAmount(amount), formatAmount(amount));
         String tx = txid == null ? "" : tlv("62", formatLen(tlv("05", formatLen(txid), txid)), tlv("05", formatLen(txid), txid));
-        String payload = tlv("00", "01", "01")
+        String payload = tlv("00", "02", "01")
                 + tlv("01", "02", poiMethod)
                 + merchantAccount
                 + tlv("52", "04", "0000")
