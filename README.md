@@ -9,6 +9,10 @@ Monorepo Java 25 + Spring Boot 3.5 com APIs por dominio (DICT, SPI/ICOM, orquest
 C:\Users\ARSMPRO\cursor\Projetos\.tools\apache-maven-3.9.6\bin\mvn.cmd -f pix-ecosystem/pom.xml clean verify -DskipTests
 ```
 
+## Qualidade (Sonar)
+
+Analise e cobertura JaCoCo: [docs/sonar.md](docs/sonar.md). CI em `.github/workflows/sonar.yml` (requer secret `SONAR_TOKEN` no GitHub).
+
 ## Infra local
 
 ```bash
