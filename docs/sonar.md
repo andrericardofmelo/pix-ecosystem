@@ -38,18 +38,23 @@ O build Maven (`verify`) costuma passar; apenas a etapa `sonar:sonar` falha.
 
 O workflow [`.github/workflows/sonar.yml`](../.github/workflows/sonar.yml) valida esses tres valores antes de analisar.
 
-### 3. Desativar Automatic Analysis (obrigatorio com GitHub Actions)
+### 3. Automatic Analysis vs CI (erro frequente)
 
-Se o log mostrar:
+Mensagem:
 
 `You are running CI analysis while Automatic Analysis is enabled`
 
-1. SonarCloud > projeto **pix-ecosystem** > **Project Settings** (ou Administration).
-2. **Analysis Method** (ou **Automatic Analysis**).
-3. **Desative** a analise automatica (SonarCloud / integracao GitHub).
-4. Mantenha apenas a analise via **GitHub Actions** (este repositorio).
+**Automatic Analysis** e **GitHub Actions** nao podem ficar os dois ligados.
 
-Nao da para usar os dois ao mesmo tempo.
+O workflow tenta desligar via API `POST /api/autoscan/activation` (exige token com permissao de **administrar o projeto**).
+
+Se ainda falhar:
+
+1. Entre no SonarCloud com conta **admin do projeto** (admin da org nem sempre basta).
+2. **pix-ecosystem** > **Project Settings** > **Administration** > **Analysis Method**.
+3. Desligue **Automatic Analysis** e use so **CI** (GitHub Actions).
+
+Link direto: `https://sonarcloud.io/project/analysis_method?id=andrericardofmelo_pix-ecosystem`
 
 ### 4. Disparar a analise no GitHub
 

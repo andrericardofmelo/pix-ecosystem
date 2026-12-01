@@ -54,6 +54,24 @@ jobs:
           restore-keys: |
             sonar-${{ runner.os }}-
 
+      - name: Disable Automatic Analysis (required for CI)
+        shell: bash
+        run: |
+          set -euo pipefail
+          http_code="$(curl -sS -o /tmp/sonar-autoscan.txt -w "%{http_code}" \
+            -u "${SONAR_TOKEN}:" \
+            -X POST "https://sonarcloud.io/api/autoscan/activation" \
+            --data-urlencode "projectKey=${SONAR_PROJECT_KEY}" \
+            --data-urlencode "enable=false")"
+          if [[ "${http_code}" == "200" || "${http_code}" == "204" ]]; then
+            echo "Automatic Analysis disabled for ${SONAR_PROJECT_KEY}"
+          elif grep -qi "already" /tmp/sonar-autoscan.txt 2>/dev/null; then
+            echo "Automatic Analysis already disabled"
+          else
+            echo "::warning::api/autoscan/activation HTTP ${http_code}: $(cat /tmp/sonar-autoscan.txt)"
+            echo "::warning::Desative manualmente: Project Settings > Administration > Analysis Method"
+          fi
+
       - name: Build and analyze
         shell: bash
         run: |
