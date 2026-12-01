@@ -88,10 +88,10 @@ mvn sonar:sonar \
 ## Cobertura
 
 - Cada modulo aplica o agente JaCoCo nos testes (`prepare-agent` + `report`).
-- O parent gera relatorio agregado em `target/site/jacoco-aggregate/jacoco.xml`.
+- O modulo `coverage-report` gera relatorio agregado em `coverage-report/target/site/jacoco-aggregate/jacoco.xml`.
 - O Sonar importa via `sonar.coverage.jacoco.xmlReportPaths` (CI e `pom.xml`).
 
-Relatorio local (HTML): abra `target/site/jacoco-aggregate/index.html` apos `mvn verify`.
+Relatorio local (HTML): abra `coverage-report/target/site/jacoco-aggregate/index.html` apos `mvn verify`.
 
 No SonarCloud, a metrica **Coverage** aparece apos a proxima analise CI com testes. Para exibir no Quality Gate: **Quality Gate** > **Conditions** > adicionar **Coverage** (ex.: minimo 60% em codigo novo).
 
