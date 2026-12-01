@@ -1,6 +1,9 @@
 server:
   port: ${SERVER_PORT:8443}
 spring:
+  threads:
+    virtual:
+      enabled: true
   application:
     name: mock-dict
 management:

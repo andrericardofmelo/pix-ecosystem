@@ -1,6 +1,9 @@
 server:
   port: 8086
 spring:
+  threads:
+    virtual:
+      enabled: true
   application:
     name: pix-ledger-mock
   data:

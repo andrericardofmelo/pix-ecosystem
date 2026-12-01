@@ -1,6 +1,9 @@
 server:
   port: 8087
 spring:
+  threads:
+    virtual:
+      enabled: true
   application:
     name: pix-openfinance-adapter
 pix:

@@ -35,3 +35,4 @@ Documentacao:
 
 - [docs/PLAN-ecossistema-pix.md](docs/PLAN-ecossistema-pix.md) (plano e diagrama de arquitetura)
 - [docs/ADR-001-architecture.md](docs/ADR-001-architecture.md)
+- [docs/ADR-002-virtual-threads.md](docs/ADR-002-virtual-threads.md)
