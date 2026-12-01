@@ -1,13 +1,13 @@
 services:
   mongo:
-    image: mongo:7
+    image: mongo:8
     ports:
       - "27017:27017"
     volumes:
       - pix_mongo_data:/data/db
 
   kafka:
-    image: redpandadata/redpanda:v24.3.1
+    image: redpandadata/redpanda:v25.2.11
     command:
       - redpanda
       - start

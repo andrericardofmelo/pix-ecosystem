@@ -1,5 +1,5 @@
 # Build multi-stage (requer maven no host ou CI). Para dev local, rode servicos via JVM.
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 ARG MODULE
 ARG JAR_FILE=target/*.jar
 WORKDIR /app

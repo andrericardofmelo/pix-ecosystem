@@ -38,7 +38,7 @@ isProject: false
 
 - **Papel**: simulador/homologação interna com **mesma topologia** de um PSP (adaptadores, certificados, canais CPM/CSM), trocando endpoints reais por [`pix-mock-bacen`](pix-mock-bacen) até homologação RSFN.
 - **Escopo funcional**: arranjo completo (DICT, SPI/ICOM, iniciação/QR, canal secundário, devoluções, MED, portabilidade/reivindicação, Open Finance como canal).
-- **Stack fixa**: Java 21+, Spring Boot 3.x, **MongoDB**, **Guava Cache**, **Apache Kafka**, métricas **Micrometer** + **OpenTelemetry**.
+- **Stack fixa**: Java 25, Spring Boot 3.5.x, **MongoDB**, **Guava Cache**, **Apache Kafka**, métricas **Micrometer** + **OpenTelemetry**.
 - **Referências Bacen** (fonte de verdade por domínio):
   - Conectividade/API: [Manual das Interfaces de Comunicação](https://bcb.gov.br/content/estabilidadefinanceira/cedsfn/Manual%20das%20Interfaces%20de%20Comunica%C3%A7%C3%A3o-1.12.pdf)
   - DICT: [API DICT](https://bcb.gov.br/content/estabilidadefinanceira/pix/API-DICT.html), [Manual Operacional DICT](https://bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/X_ManualOperacionaldoDICT.pdf)

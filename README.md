@@ -1,6 +1,6 @@
 # PIX Ecosystem (simulador)
 
-Monorepo Java 21 + Spring Boot 3 com APIs por dominio (DICT, SPI/ICOM, orquestracao, canais), simulador Bacen, MongoDB, Kafka e Guava.
+Monorepo Java 25 + Spring Boot 3.5 com APIs por dominio (DICT, SPI/ICOM, orquestracao, canais), simulador Bacen, MongoDB, Kafka e Guava.
 
 ## Build
 
