@@ -36,7 +36,7 @@ O build Maven (`verify`) costuma passar; apenas a etapa `sonar:sonar` falha.
 | `SONAR_ORGANIZATION` | Organization Key exata do SonarCloud |
 | `SONAR_PROJECT_KEY` | Project Key exata do SonarCloud |
 
-O workflow [`.github/workflows/sonar.yml`](../.github/workflows/sonar.yml) valida esses tres valores antes de analisar.
+O workflow [`.github/workflows/sonar.yml`](../.github/workflows/sonar.yml) valida esses tres valores antes de analisar. As actions usam **Node 24** (`actions/checkout@v5`, `actions/setup-java@v6`, `actions/cache@v5`) para evitar avisos de depreciacao do Node 20.
 
 ### 3. Automatic Analysis vs CI (erro frequente)
 
