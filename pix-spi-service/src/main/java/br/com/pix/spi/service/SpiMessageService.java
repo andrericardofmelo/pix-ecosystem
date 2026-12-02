@@ -13,6 +13,7 @@ import br.com.pix.spi.client.BacenIcomClient;
 import br.com.pix.spi.client.InboundMessage;
 import br.com.pix.spi.domain.SpiMessageDocument;
 import br.com.pix.spi.repo.SpiMessageRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -23,20 +24,13 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class SpiMessageService {
 
     private final BacenIcomClient icomClient;
     private final SpiMessageRepository repository;
     private final KafkaTemplate<String, Object> kafkaTemplate;
     private final PixMetrics metrics;
-
-    public SpiMessageService(BacenIcomClient icomClient, SpiMessageRepository repository,
-                             KafkaTemplate<String, Object> kafkaTemplate, PixMetrics metrics) {
-        this.icomClient = icomClient;
-        this.repository = repository;
-        this.kafkaTemplate = kafkaTemplate;
-        this.metrics = metrics;
-    }
 
     public void sendPacs008(String ispb, String msgId, String endToEndId, String debtorIspb, String creditorIspb,
                             BigDecimal amount, PaymentPriority priority) {

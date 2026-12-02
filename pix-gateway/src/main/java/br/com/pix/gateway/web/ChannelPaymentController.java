@@ -1,13 +1,16 @@
 package br.com.pix.gateway.web;
 
+import br.com.pix.common.spi.PaymentPriority;
 import br.com.pix.gateway.idempotency.IdempotencyService;
+import br.com.pix.gateway.web.dto.ChannelPayRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
 
-import java.util.Map;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/v1/{channel}/pix")
@@ -31,14 +34,22 @@ public class ChannelPaymentController {
             @PathVariable String channel,
             @RequestHeader(value = "X-Client-Id", defaultValue = "default") String clientId,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
-            @RequestBody Map<String, Object> body) throws Exception {
+            @Valid @RequestBody ChannelPayRequest body) throws Exception {
 
         if (idempotencyKey != null) {
-            IdempotencyService.CachedResponse cached = idempotencyService.find(channel, clientId, idempotencyKey);
+            var cached = idempotencyService.find(channel, clientId, idempotencyKey);
             if (cached != null) {
                 return ResponseEntity.status(cached.status()).body(cached.body());
             }
         }
+
+        var orchestratorBody = new OrchestratorPayRequest(
+                body.payerIspb(),
+                body.payerAccount(),
+                body.payeeKey(),
+                body.amount(),
+                Objects.requireNonNullElse(body.priority(), PaymentPriority.PAGPRI)
+        );
 
         Object response = orchestratorClient.post()
                 .uri("/api/payments")
@@ -47,7 +58,7 @@ public class ChannelPaymentController {
                         h.set("Idempotency-Key", idempotencyKey);
                     }
                 })
-                .body(body)
+                .body(orchestratorBody)
                 .retrieve()
                 .body(Object.class);
 
@@ -56,5 +67,15 @@ public class ChannelPaymentController {
             idempotencyService.store(channel, clientId, idempotencyKey, response, 200);
         }
         return ResponseEntity.ok(json);
+    }
+
+    /** Payload alinhado ao {@code PayRequest} do orquestrador (record espelhado no gateway). */
+    private record OrchestratorPayRequest(
+            String payerIspb,
+            String payerAccount,
+            String payeeKey,
+            java.math.BigDecimal amount,
+            PaymentPriority priority
+    ) {
     }
 }

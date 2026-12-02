@@ -6,11 +6,13 @@ import br.com.pix.common.events.PixEventTypes;
 import br.com.pix.common.kafka.PixTopics;
 import br.com.pix.dict.cache.DictLookupCache;
 import br.com.pix.dict.client.BacenDictClient;
+import br.com.pix.dict.client.DictClaimResponse;
 import br.com.pix.dict.client.DictEntryResponse;
 import br.com.pix.dict.client.RegisterKeyRequest;
 import br.com.pix.dict.domain.DictKeyDocument;
 import br.com.pix.dict.repo.DictKeyRepository;
 import br.com.pix.observability.PixMetrics;
+import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +20,7 @@ import java.time.Instant;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class DictKeyService {
 
     private final BacenDictClient bacenDictClient;
@@ -25,15 +28,6 @@ public class DictKeyService {
     private final DictKeyRepository repository;
     private final KafkaTemplate<String, Object> kafkaTemplate;
     private final PixMetrics metrics;
-
-    public DictKeyService(BacenDictClient bacenDictClient, DictLookupCache cache, DictKeyRepository repository,
-                          KafkaTemplate<String, Object> kafkaTemplate, PixMetrics metrics) {
-        this.bacenDictClient = bacenDictClient;
-        this.cache = cache;
-        this.repository = repository;
-        this.kafkaTemplate = kafkaTemplate;
-        this.metrics = metrics;
-    }
 
     public DictEntryResponse lookup(String key) {
         var cached = cache.get(key);
@@ -71,7 +65,7 @@ public class DictKeyService {
         return response;
     }
 
-    public Map<String, String> openClaim(String key, String type) {
+    public DictClaimResponse openClaim(String key, String type) {
         return bacenDictClient.openClaim(key, type);
     }
 }

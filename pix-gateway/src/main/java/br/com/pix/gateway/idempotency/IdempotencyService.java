@@ -2,23 +2,19 @@ package br.com.pix.gateway.idempotency;
 
 import br.com.pix.observability.PixMetrics;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 @Service
+@RequiredArgsConstructor
 public class IdempotencyService {
 
     private final IdempotencyRepository repository;
     private final PixMetrics metrics;
     private final ObjectMapper objectMapper;
-
-    public IdempotencyService(IdempotencyRepository repository, PixMetrics metrics, ObjectMapper objectMapper) {
-        this.repository = repository;
-        this.metrics = metrics;
-        this.objectMapper = objectMapper;
-    }
 
     public CachedResponse find(String channel, String clientId, String key) {
         return repository.findByChannelAndClientIdAndIdempotencyKey(channel, clientId, key)
