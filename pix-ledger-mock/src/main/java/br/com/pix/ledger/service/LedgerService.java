@@ -4,18 +4,16 @@ import br.com.pix.common.error.PixErrorCode;
 import br.com.pix.common.error.PixException;
 import br.com.pix.ledger.domain.LedgerAccount;
 import br.com.pix.ledger.repo.LedgerAccountRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
 @Service
+@RequiredArgsConstructor
 public class LedgerService {
 
     private final LedgerAccountRepository repository;
-
-    public LedgerService(LedgerAccountRepository repository) {
-        this.repository = repository;
-    }
 
     public LedgerAccount ensureAccount(String ispb, String accountNumber, BigDecimal initialBalance) {
         return repository.findByAccountNumberAndIspb(accountNumber, ispb).orElseGet(() -> {

@@ -33,9 +33,11 @@ public class HttpBacenDictClient implements BacenDictClient {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
-    public Map<String, String> openClaim(String key, String type) {
-        return client.post().uri("/api/v2/claims").body(Map.of("key", key, "type", type))
-                .retrieve().body(Map.class);
+    public DictClaimResponse openClaim(String key, String type) {
+        return client.post()
+                .uri("/api/v2/claims")
+                .body(Map.of("key", key, "type", type))
+                .retrieve()
+                .body(DictClaimResponse.class);
     }
 }

@@ -1,7 +1,5 @@
 package br.com.pix.dict.client;
 
-import java.util.Map;
-
 public interface BacenDictClient {
 
     DictEntryResponse lookup(String key);
@@ -10,5 +8,5 @@ public interface BacenDictClient {
 
     void delete(String key);
 
-    Map<String, String> openClaim(String key, String type);
+    DictClaimResponse openClaim(String key, String type);
 }

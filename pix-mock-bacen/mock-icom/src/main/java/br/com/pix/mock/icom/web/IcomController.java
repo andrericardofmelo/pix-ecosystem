@@ -2,27 +2,24 @@ package br.com.pix.mock.icom.web;
 
 import br.com.pix.mock.icom.domain.SpiMessageStore;
 import br.com.pix.mock.icom.service.SpiSettlementSimulator;
+import br.com.pix.mock.icom.web.dto.InboundAck;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1")
+@RequiredArgsConstructor
 public class IcomController {
 
     private final SpiMessageStore store;
     private final SpiSettlementSimulator settlement;
 
-    public IcomController(SpiMessageStore store, SpiSettlementSimulator settlement) {
-        this.store = store;
-        this.settlement = settlement;
-    }
-
     @PostMapping(value = "/in/{ispb}/msgs", consumes = {MediaType.APPLICATION_XML_VALUE, MediaType.TEXT_PLAIN_VALUE})
-    public ResponseEntity<Map<String, Object>> inbound(@PathVariable String ispb, @RequestBody String body) {
+    public ResponseEntity<InboundAck> inbound(@PathVariable String ispb, @RequestBody String body) {
         String[] messages = body.contains("</Envelope>") ? body.split("(?<=</Envelope>)") : new String[]{body};
         int accepted = 0;
         for (String msg : messages) {
@@ -35,7 +32,7 @@ public class IcomController {
                 accepted++;
             }
         }
-        return ResponseEntity.accepted().body(Map.of("accepted", accepted, "ispb", ispb));
+        return ResponseEntity.accepted().body(new InboundAck(accepted, ispb));
     }
 
     @GetMapping("/out/{ispb}/msgs")

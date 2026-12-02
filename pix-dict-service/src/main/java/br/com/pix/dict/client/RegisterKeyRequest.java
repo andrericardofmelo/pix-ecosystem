@@ -1,10 +1,12 @@
 package br.com.pix.dict.client;
 
+import jakarta.validation.constraints.NotBlank;
+
 public record RegisterKeyRequest(
-        String accountNumber,
-        String branch,
-        String ispb,
-        String ownerName,
-        String ownerTaxId
+        @NotBlank String accountNumber,
+        @NotBlank String branch,
+        @NotBlank String ispb,
+        @NotBlank String ownerName,
+        @NotBlank String ownerTaxId
 ) {
 }

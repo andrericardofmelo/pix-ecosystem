@@ -10,6 +10,7 @@ import br.com.pix.orchestrator.domain.PaymentStatus;
 import br.com.pix.orchestrator.integration.ServiceClients;
 import br.com.pix.orchestrator.repo.PaymentOrderRepository;
 import io.micrometer.core.instrument.Timer;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -18,20 +19,13 @@ import java.util.Map;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class PaymentOrchestrator {
 
     private final PaymentOrderRepository paymentOrderRepository;
     private final ServiceClients clients;
     private final OutboxPublisher outboxPublisher;
     private final PixMetrics metrics;
-
-    public PaymentOrchestrator(PaymentOrderRepository paymentOrderRepository, ServiceClients clients,
-                               OutboxPublisher outboxPublisher, PixMetrics metrics) {
-        this.paymentOrderRepository = paymentOrderRepository;
-        this.clients = clients;
-        this.outboxPublisher = outboxPublisher;
-        this.metrics = metrics;
-    }
 
     public PaymentOrder initiatePayment(String idempotencyKey, String payerIspb, String payerAccount,
                                         String payeeKey, BigDecimal amount, PaymentPriority priority) {
